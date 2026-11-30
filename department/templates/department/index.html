@@ -4,23 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'department/style.css' %}">
 </head>
 <body>
-    <h1>Department</h1>
-    <h3> To create a   <a href= "{% url 'employees' %}" >Employee</a></h3>
-
-    <h3> To create a   <a href= "{% url 'task' %}" >Task</a></h3>
+    <div class='headline'>
+    <a href="" id='logo'> Department ||</a>
+    <a href= "{% url 'employees' %}" >Employee</a>
+    <a href= "{% url 'task' %}" >Task</a>
+    </div>
     <form method ="get" action="{% url 'department_create' %}">
         <button type="submit">+ Create</button>
         </form>    
+    <p> Current Departments :-</p>
+    <ol type="1">
       {%for data in all_list%}
       {% comment %} #to print all department on screen {% endcomment %}
        {% comment %} <form method="get" action="{% url 'dep_employee' data.department_name %}"> {% endcomment %}
-        
-         <a href="{% url 'dep_employee' data.pk %}">{{data.department_name}}</a><br>
+        <li>
+           <a href="{% url 'dep_employee' data.pk %}" id='name'>{{data.department_name}}</a></li><br>
+        </li>
          
       {% comment %} </form> {% endcomment %}
      {% endfor %}
+     </ol>
          
             
     

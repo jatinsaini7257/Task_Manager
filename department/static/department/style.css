@@ -1,0 +1,80 @@
+*{
+    padding: 0;
+    margin: 0;
+    
+    
+}
+body{
+    background-color: #FBEFEF   ;
+}
+
+.headline {
+   
+    background-color: black;
+    color: white;
+    padding-left: 50px;
+    height: 35px;
+    
+}
+
+p{
+    padding-left: 425px;
+    font-weight: bold;
+    font-size: x-large;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    
+}
+a{
+    text-decoration: none;
+    color: white;
+    margin-right:200px;
+    font-size: larger;
+}
+#logo{
+    font-size: xx-large;
+}
+button{
+
+    margin-left: 50px;
+    margin-top: 20px;
+    padding-left: 10px;
+    color: brown;
+}
+#name{
+    margin-left: 700px;
+    color: black;
+    border: solid;
+    border-radius: 4px;
+    padding: 5px;
+    line-height: 50px;
+}
+/* create department css*/
+body{
+    background-color: #FBEFEF   ;
+}
+.card{
+    margin-left: 500px;
+    margin-top:75px;
+    border: solid;
+    border-radius: 20px;
+    border-width: 2px;
+    height: 200px;
+    width: fit-content;
+    padding: 20px;
+    background-color: #FFE2E2;
+}
+#head{
+    color: black;
+    font-size: x-large;
+    font-weight: bold;
+}
+.enter{
+    margin-left: 100px;
+    margin-top: 25px;
+    line-height: 0.9cm;
+    font-weight: bold;
+}
+#shift{
+    margin-left: 36px;
+}

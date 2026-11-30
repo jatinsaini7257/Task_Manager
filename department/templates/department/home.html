@@ -4,24 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Department</title>
+    {% load  static  %}
+    <link rel="stylesheet" href="{% static 'department/style.css' %}">
 </head>
 <body>
-    <h1>Department</h1>
+    <h1 class='headline'>Create :</h1>
 
-   
-    <form method ="POST" action="{%url 'department_create'  %}">
+   <div class='card'>
+      <form method ="POST" action="{%url 'department_create'  %}">
         {% comment %} #takeing input to create department {% endcomment %}
         {% csrf_token %}
-          <input type="text" placeholder="name" name="name"><br>
-          <input type="text" placeholder="disc" name="disc"><br>
-        <button type="submit">Create</button>
+        <a href="{% url 'IndexView' %}" id='head'>Department</a><br>
+        <div class='enter'>
+            <label for="name">Name:</label>
+            <input type="text" placeholder="name" name="name" id='shift'><br>
+            <label for="name">Discription:</label>
+            <input type="text" placeholder="disc" name="disc"><br>
+             <button type="submit">Create</button>
+        </div>    
         <p>{{success}}</p>
-    </form>
+      </form>
+  </div>
 
     {% comment %} <a href = "{% url 'create_employee' %}"> Create Employee</a>  {% endcomment %}
     {% comment %} # redirect to create_employee page {% endcomment %}
 
-    {% comment %} <form method = "get" action="{% url 'view_all' %}"> {% endcomment %}
+    {% comment %} < method = "get" action="{% url 'view_all' %}"> {% endcomment %}
         {% comment %} # to show all department {% endcomment %}
       {% comment %} <button type="submit">View All</button><br>
         {%for data in all_list%}
@@ -31,7 +39,7 @@
          
         {% comment %} {% endfor %}  {% endcomment %}
           
-     </form>   
+        
 
      {% comment %} <form method = "get" action="{% url 'department_delete' %}">
       <button type="submit">Delete</button><br> {% endcomment %}
