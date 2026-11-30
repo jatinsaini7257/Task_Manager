@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Enter Data For Update</h2>
+    <form method="POST" action="{% url 'update' indexs.pk %}">
+        {% csrf_token %}
+        <input type="text" placeholder="New Name" name="updatedname"><br>
+        <input type="text" placeholder="New Discription" name="updateddisc"><br>
+        <button type="submit">Submit</button>
+    </form>
+    
+</body>
+</html>

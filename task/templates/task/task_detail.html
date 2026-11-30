@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Task {{records.tittle}}</h1>
+    <p> Tittle Of The Task : {{records.tittle}}</p>
+    <p> Discription Of The Task : {{records.discription}}</p>
+    <p> Task Assigned To : {{records.assigned_to}}</p>
+    <p> Task Created By: {{records.created_by}}</p>
+    <p> Status Of This Task : {{records.status}}</p>
+    <p> Priority Of This Task : {{records.priority}}</p>
+    <p> Due Date Of The Task : {{records.due_date}}</p>
+
+    <form method="get" action="{% url 'update' records.tittle %}">
+        <button type="submit">Update</button>
+    </form>
+    
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Tasks</h1>
+    {% for t in tasks %}
+     <h3><a href="{% url 'Details' t.tittle %}">{{t.tittle}}</a></h3>
+     <p>Discription is : {{t.discription}}</p>
+     <p>Status is : {{t.status}}</p>
+     
+     {% endfor %}
+</body>
+</html>

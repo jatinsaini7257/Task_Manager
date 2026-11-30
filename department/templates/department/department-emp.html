@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>ALL Employee Of Department {{emp_lists.0.department_name.department_name}} :</h1>
+    {% for x in emp_lists %}
+       <h3><a href="{% url 'Emp_details' x.pk %}">{{x.full_name}}</a></h3><br>
+        {% endfor %}
+    
+</body>
+</html>

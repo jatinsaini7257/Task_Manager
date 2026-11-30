@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Department</h1>
+    <h3> To create a   <a href= "{% url 'employees' %}" >Employee</a></h3>
+
+    <h3> To create a   <a href= "{% url 'task' %}" >Task</a></h3>
+    <form method ="get" action="{% url 'department_create' %}">
+        <button type="submit">+ Create</button>
+        </form>    
+      {%for data in all_list%}
+      {% comment %} #to print all department on screen {% endcomment %}
+       {% comment %} <form method="get" action="{% url 'dep_employee' data.department_name %}"> {% endcomment %}
+        
+         <a href="{% url 'dep_employee' data.pk %}">{{data.department_name}}</a><br>
+         
+      {% comment %} </form> {% endcomment %}
+     {% endfor %}
+         
+            
+    
+</body>
+</html>

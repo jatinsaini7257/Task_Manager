@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department</title>
+</head>
+<body>
+    <h1>Department</h1>
+
+   
+    <form method ="POST" action="{%url 'department_create'  %}">
+        {% comment %} #takeing input to create department {% endcomment %}
+        {% csrf_token %}
+          <input type="text" placeholder="name" name="name"><br>
+          <input type="text" placeholder="disc" name="disc"><br>
+        <button type="submit">Create</button>
+        <p>{{success}}</p>
+    </form>
+
+    {% comment %} <a href = "{% url 'create_employee' %}"> Create Employee</a>  {% endcomment %}
+    {% comment %} # redirect to create_employee page {% endcomment %}
+
+    {% comment %} <form method = "get" action="{% url 'view_all' %}"> {% endcomment %}
+        {% comment %} # to show all department {% endcomment %}
+      {% comment %} <button type="submit">View All</button><br>
+        {%for data in all_list%}
+        # loop to show all department {% endcomment %}
+         {% comment %} {{data.department_name}} {% endcomment %}
+
+         
+        {% comment %} {% endfor %}  {% endcomment %}
+          
+     </form>   
+
+     {% comment %} <form method = "get" action="{% url 'department_delete' %}">
+      <button type="submit">Delete</button><br> {% endcomment %}
+</body>     
+</html>

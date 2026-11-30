@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to Employee Page</h1>
+    <form method="get" action="{%url 'CreateEmployee' %}">
+        <button type="submit">+ Create</button>
+    </form>
+    <br>
+    <form method="POST" action="{%url 'Emp_search' %}">
+        {% csrf_token %}
+        <input type="text" placeholder="Search" name="search">  <button type="submit">Search</button>
+    </form>
+    <form method="get" >
+        {% for records in data %}
+       <h2> <a href="{%url 'Emp_details' records.pk %}">{{records.full_name}}</a><br></h2>
+        {% endfor %}
+    </form>
+</body>
+</html>

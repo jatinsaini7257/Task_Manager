@@ -1,0 +1,12 @@
+# database
+db.sqlite3
+
+# virtual enviroment
+venv/
+.venv/
+
+# python cacha
+__pycache__/
+
+# enviroment variable
+.env

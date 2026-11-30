@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{details.full_name}}</title>
+</head>
+<body>
+    <h2>Employee profile Of {{details.full_name}}</h2>
+    <p>Email Of the Employee: {{details.email}}</P>
+    <p>Department Of the Employee: {{details.department_name}}</P>
+    <p>Designation Of the Employee: {{details.designation}}</P>
+    <p>Joining Date Of the Employee: {{details.joining_date}}</P>
+    <p>Salary Of the Employee: {{details.salary}}</P>
+    <p>Status Date Of the Employee: {{details.status}}</P>
+
+        
+       
+        <form method="POST" action="{%url 'Emp_delete' details.pk %}">
+            {% csrf_token %}
+            <button type="submit">DELETE</button>
+            {% if msg %}
+            {{msg}}
+            {% endif %}
+        </form> 
+        <p></p>
+        <form method="get" action="{%url 'Emp_update' details.pk %}">
+            <button type="submit">Update</button>
+        </form>
+        <p></p>
+
+        <form method="get" action="{% url 'Emp_task' details.pk  'approved' %}">
+            <button type="submit" >Approved</button>
+        </form>
+        <p></p>
+        <form method="get" action="{% url 'Emp_task' details.pk  'submitted' %}">
+            <button type="submit" >Submitted</button>
+        </form>
+        <p></p>
+        <form method="get" action="{% url 'Emp_task' details.pk  'pending' %}">
+            <button type="submit" >Pending</button>
+        </form>
+        
+        <h2> All Tasks: </h2>
+        {% for t in tasks %}
+        <p> <a href>{{t.tittle}}</a></p>
+        {% endfor %}
+        
+
+
+    
+</body>
+</html>
