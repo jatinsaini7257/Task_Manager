@@ -16,18 +16,38 @@
     <form method ="get" action="{% url 'department_create' %}">
         <button type="submit">+ Create</button>
         </form>    
-    <p> Current Departments :-</p>
-    <ol type="1">
-      {%for data in all_list%}
-      {% comment %} #to print all department on screen {% endcomment %}
-       {% comment %} <form method="get" action="{% url 'dep_employee' data.department_name %}"> {% endcomment %}
-        <li>
-           <a href="{% url 'dep_employee' data.pk %}" class='name'>{{data.department_name}}</a></li><br>
-        </li>
-         
-      {% comment %} </form> {% endcomment %}
-     {% endfor %}
-     </ol>
+    <div class="showcase">
+       <h2 id="head1">All Departments</h2>
+       <h3 id="head2">Manage Departments easily</h3>
+        <div class="record"><table>
+            <tr><th>Department Name</th>
+                <th>Department Discription</th>
+                <th>Actions</th></tr>
+             
+                {%for data in all_list%}
+            <tr>
+                    <td>
+                    <a href="{% url 'dep_employee' data.pk %}" class='name'>{{data.department_name}}</a></td>
+                    <td>{{data.department_disc}}</td>
+                    <td> 
+                    <div id=actions>
+                        <form method="get" action="{% url 'emplist' data.department_name %}">
+                        <button type="submit" id="view">View</button>
+                        </form>
+                        <form method="POST" action="{% url 'delete' data.department_name %}" >
+                        {%csrf_token%}
+                        <button type="submit" id="delete">Delete</button> 
+                        </form>     
+                        <form method ="get" action="{%url 'update' data.pk %}">
+                        <button type="submit" id="update">UPDATE</button>
+                        </form>
+                        
+                    </div>
+                    </td>
+             </tr>
+
+                {% endfor %}
+        </div>
          
             
     

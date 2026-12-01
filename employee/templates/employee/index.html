@@ -18,15 +18,45 @@
         <input type="text" placeholder="Search" name="search">  <button type="submit" id="search">Search</button>
        </form>
     </div>
+
     <form method="get" action="{%url 'CreateEmployee' %}" id="create">
         <button type="submit">+ Create</button>
     </form>
     <br>
-    <p>Employees :-</p>
-    <form method="get" >
-        {% for records in data %}
-       <h2> <a href="{%url 'Emp_details' records.pk %}" class='name' >{{records.full_name}}</a><br></h2>
-        {% endfor %}
-    </form>
+    <div class="showcase">
+       <h2 id="head1">All Employees</h2>
+       <h3 id="head2">Manage Employee records easily</h3>
+        <div class="record"><table>
+           <tr><th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Status</th>
+              <th>Actions</th>
+           </tr>     
+            {% for records in data %}
+            <tr>
+              <td> <a href="{%url 'Emp_details' records.pk %}" class='name' >{{records.full_name}}</a></td>
+              <td>{{records.email}}</td>
+              <td>{{records.department_name}}</td>
+              <td>{{records.designation}}</td>
+              <td>{{records.status}}</td>
+              <div id='actions'>
+              <td >
+                  <form method="get" action="{%url 'Emp_update' records.pk %}">
+                  <button type="submit" id="update">Update</button>
+                  </form>
+              
+                  <form method="POST" action="{%url 'Emp_delete' records.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" id="delete">DELETE</button>
+                  </form></td>
+                </div>
+              
+            </tr>
+            {% endfor %}
+       </table></div>
+       
+    </div>
 </body>
 </html>

@@ -10,13 +10,13 @@
     <P>Department Name: {{records.department_name}}</P>
     <P>Department Discription: {{records.department_disc}}
        <br>   
-     
      <form method="POST" action="{% url 'delete' records.department_name %}" >
              {%csrf_token%}
             <button type="submit">Delete</button> 
     </form>     
     <form method ="get" action="{%url 'update' records.pk %}">
         <button type="submit">UPDATE</button>
+     
     </form>
     <form method="get" action="{% url 'emplist' records.department_name %}">
         <button type="submit">View</button>

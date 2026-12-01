@@ -4,16 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    {% load  static  %}
+    <link rel="stylesheet" href="{% static 'employee/style.css' %}">
 </head>
 <body>
-    <form method="POST">
-        {% csrf_token %}
-        {{forms}}
-        <button type="submit">Update</button> 
-        {% if msg %}
-        {{msg}}
-        {% endif %}
-    </form>
-    
+    <h1 class='headline'>Update :</h1>
+    <div class="card">
+        <a href="{% url 'employees' %}" id="tittle">Employee</a>
+       <form method="POST">
+           {% csrf_token %}
+           <div id="forms">
+           {{forms}}</div>
+           <button type="submit" id="create">Update</button> 
+           
+       </form>
+    </div>
+    {% if msg %}
+           {{msg}}
+           {% endif %}
 </body>
 </html>
