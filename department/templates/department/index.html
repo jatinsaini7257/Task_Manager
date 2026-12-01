@@ -22,7 +22,7 @@
       {% comment %} #to print all department on screen {% endcomment %}
        {% comment %} <form method="get" action="{% url 'dep_employee' data.department_name %}"> {% endcomment %}
         <li>
-           <a href="{% url 'dep_employee' data.pk %}" id='name'>{{data.department_name}}</a></li><br>
+           <a href="{% url 'dep_employee' data.pk %}" class='name'>{{data.department_name}}</a></li><br>
         </li>
          
       {% comment %} </form> {% endcomment %}

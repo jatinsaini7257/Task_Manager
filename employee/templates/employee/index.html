@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employee/style.css' %}">
+
 </head>
 <body>
-    <h1>Welcome to Employee Page</h1>
-    <form method="get" action="{%url 'CreateEmployee' %}">
+    <div class="headline">
+      <a href="{% url 'employees' %}" id= "welcome" >Welcome to Employee Page ||</a>
+      <a href="{% url 'IndexView' %}" >Department</a>
+      <a href="{% url 'task' %}" >Task</a>
+       <form method="POST" action="{%url 'Emp_search' %}">
+        {% csrf_token %}
+        <input type="text" placeholder="Search" name="search">  <button type="submit" id="search">Search</button>
+       </form>
+    </div>
+    <form method="get" action="{%url 'CreateEmployee' %}" id="create">
         <button type="submit">+ Create</button>
     </form>
     <br>
-    <form method="POST" action="{%url 'Emp_search' %}">
-        {% csrf_token %}
-        <input type="text" placeholder="Search" name="search">  <button type="submit">Search</button>
-    </form>
+    <p>Employees :-</p>
     <form method="get" >
         {% for records in data %}
-       <h2> <a href="{%url 'Emp_details' records.pk %}">{{records.full_name}}</a><br></h2>
+       <h2> <a href="{%url 'Emp_details' records.pk %}" class='name' >{{records.full_name}}</a><br></h2>
         {% endfor %}
     </form>
 </body>
