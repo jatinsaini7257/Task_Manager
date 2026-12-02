@@ -1,8 +1,18 @@
 from django.shortcuts import render ,redirect
 from django.http import HttpResponse
 from django.views import View
+from django.contrib.auth import authenticate, login,logout
+from django.contrib.auth.models import User
 from .models import department
 from employee.models import employee_details
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
+
+
+@method_decorator(login_required,name='dispatch')
+class FirstLoginView(View):
+    def get(self,request):
+        return render(request,"department/firstpage.html")
 
 # def dep_index(request):
 #      # index of first page with all created department list
@@ -13,6 +23,25 @@ from employee.models import employee_details
 #              'all_list':list_data
 #             }
 #      return render(request,'department/index.html',context) 
+class LoginView(View):
+    def get(self,request):
+        return render(request,'department/login.html')
+    def post(self,request):
+        username=request.POST.get('username')
+        password=request.POST.get('password')
+        user=authenticate(
+            username=username,
+            password=password
+        )
+        if user is not None:
+            login(request,user)
+            return redirect('IndexView')
+        return render (request,'department/login.html',{'warning':"Invalid Username and Password"})
+
+class LogoutView(View):
+    def get(self,request):
+        logout(request)
+        return redirect('dep_login')
 
 class IndexView(View):
     def get(self,request):
@@ -84,7 +113,6 @@ class RecordDeleteView(View):
     def post(self,request,department_name):
         delet=department.objects.filter(department_name=department_name)
         if delet.exists():
-
             delet.delete()
             return redirect('department/index.html')
         # return render(request,'department/index.html',{'msg':"Record Delete Successfully"})

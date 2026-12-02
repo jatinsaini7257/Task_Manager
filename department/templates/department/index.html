@@ -12,6 +12,7 @@
     <a href="" id='logo'> Department ||</a>
     <a href= "{% url 'employees' %}" >Employee</a>
     <a href= "{% url 'task' %}" >Task</a>
+    <a href= "{% url 'dep_logout' %}" >Logout</a>
     </div>
     <form method ="get" action="{% url 'department_create' %}">
         <button type="submit">+ Create</button>

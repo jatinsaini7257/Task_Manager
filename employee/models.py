@@ -11,6 +11,7 @@ class employee_details(models.Model):
     joining_date=models.DateField(auto_now=False, auto_now_add=True) 
     salary=models.IntegerField()
     status=models.CharField()
+    password=models.CharField()
     created_at=models.DateField(auto_now_add=True)
     updated_at=models.DateField(auto_now_add=True)
 

@@ -22,4 +22,5 @@ urlpatterns = [
     path('',include('department.urls')),
     path('employee/',include('employee.urls')),
     path('task/',include('task.urls')),
+    path('profile/',include('employeeprofile.urls')),
 ]

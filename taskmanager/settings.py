@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'employee',
     'department',
     'task',
+    'employeeprofile',
 ]
 
 MIDDLEWARE = [

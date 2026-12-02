@@ -1,10 +1,12 @@
 from django.urls import path
-from .views import IndexView, CreateDepartmentView, DepartmentDetailView, RecordDeleteView, DepartmentUpdateView, EmpListView
+from .views import FirstLoginView,LoginView, LoginView, IndexView, CreateDepartmentView, DepartmentDetailView, RecordDeleteView, DepartmentUpdateView, EmpListView
 from . import views
 
 urlpatterns = [
-    # path('',views.dep_index,name='dep_index'),
-    path('',IndexView.as_view(),name='IndexView'),
+    path('',FirstLoginView.as_view(),name='login'),
+    path('departmenrlogin/',LoginView.as_view(),name='dep_login'),
+    path('departmenrlogout/',LoginView.as_view(),name='dep_logout'),
+    path('dephome/',IndexView.as_view(),name='IndexView'),
     path('department/',CreateDepartmentView.as_view(),name='department_create'),
     # path('department/',views.department_create,name='department_create'),
     # path('<str:department_name>/',views.dep_employee,name='dep_employee'),

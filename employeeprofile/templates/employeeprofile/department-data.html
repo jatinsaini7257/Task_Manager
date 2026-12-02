@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hi {{infos.full_name}}</h1>
+    <p>Name of Employee: {{infos.full_name}} </p>
+    <p>Email Of the Employee: {{infos.email}}</P>
+    <p>Department Of the Employee: {{infos.department_name}}</P>
+    <p>Designation Of the Employee: {{infos.designation}}</P>
+    <p>Joining Date Of the Employee: {{infos.joining_date}}</P>
+    <p>Salary Of the Employee: {{infos.salary}}</P>
+    <p>Status Date Of the Employee: {{infos.status}}</P>
+
+    <h2> All Tasks: </h2>
+        {% for t in tasks %}
+        <p>{{t.tittle}}</p>
+        <p>{{t.discription}}</p>
+        <p>{{t.priority}}</p>
+        <p>{{t.status}}</p>
+        {% endfor %}
+
+    <h2>Other Employees</h2>
+    {%for all in others%}
+    <p>{{all.full_name}}</P>
+    <p>{{all.department_name}}</P>
+    <p>{{all.designation}}</P>
+     <form method= "get" action="{% url 'OtherProfile' all.pk %}">
+        <button type="submit"> View </button>
+     </form>
+    {% endfor %}
+</body>
+</html>

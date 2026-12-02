@@ -1,7 +1,8 @@
 from django.urls import path
 from .views import AllView, CreateEmployeeView, SearchView, EmployeeDetailView, DeleteEmployeeView, UpdateEmployeeView, TaskListView
 urlpatterns = [
-    path('employees/',AllView.as_view(),name='employees'),
+    
+    path('home/',AllView.as_view(),name='employees'),
     path('create/',CreateEmployeeView.as_view(),name='CreateEmployee'),
     path('search/',SearchView.as_view(),name='Emp_search'),
     path('employee/<int:pk>/',EmployeeDetailView.as_view(),name='Emp_details'),
