@@ -36,7 +36,7 @@ a{
 .showcase{
     border: 1px solid black;
     border-radius: 8px;
-    width: 70%;
+    width: 67%;
     height: 500px ;
     margin-left: 200px ;
     background-color: rgb(174, 180, 230);
@@ -69,7 +69,8 @@ table{
     border-width: 1px;
     border-radius: 8px;
     text-align: center;
-    margin-left: 40px;
+    margin-left: 70px;
+    margin-top: 20px;
 
 }
 th{

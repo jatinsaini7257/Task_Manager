@@ -4,33 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    {% load static%}
+    <link rel="stylesheet" href="{% static "profile/style.css" %}">
 </head>
 <body>
-    <h1>Hi {{infos.full_name}}</h1>
-    <p>Name of Employee: {{infos.full_name}} </p>
-    <p>Email Of the Employee: {{infos.email}}</P>
-    <p>Department Of the Employee: {{infos.department_name}}</P>
-    <p>Designation Of the Employee: {{infos.designation}}</P>
-    <p>Joining Date Of the Employee: {{infos.joining_date}}</P>
-    <p>Salary Of the Employee: {{infos.salary}}</P>
-    <p>Status Date Of the Employee: {{infos.status}}</P>
-
-    <h2> All Tasks: </h2>
-        {% for t in tasks %}
-        <p>{{t.tittle}}</p>
-        <p>{{t.discription}}</p>
-        <p>{{t.priority}}</p>
-        <p>{{t.status}}</p>
-        {% endfor %}
-
-    <h2>Other Employees</h2>
-    {%for all in others%}
-    <p>{{all.full_name}}</P>
-    <p>{{all.department_name}}</P>
-    <p>{{all.designation}}</P>
-     <form method= "get" action="{% url 'OtherProfile' all.pk %}">
-        <button type="submit"> View </button>
-     </form>
-    {% endfor %}
+    <div class="card">
+        <div class="employee-details">
+          <h1>Hi {{infos.full_name}}</h1>
+          <p>Name: {{infos.full_name}} </p>
+          <p>Email : {{infos.email}}</P>
+          <p>Department : {{infos.department_name}}</P>
+          <p>Designation : {{infos.designation}}</P>
+          <p>Joining Date : {{infos.joining_date}}</P>
+          <p>Salary : {{infos.salary}}</P>
+          <p>Status Date : {{infos.status}}</P>
+        </div>
+            
+        <div class="employee-card">
+          <h2> All Tasks: </h2>
+          <table>
+            {%if tasks%}
+              {% for t in tasks %}
+              
+              <tr>
+                  <td><p>{{t.tittle}}</p></td>
+                  <td><p>{{t.discription}}</p></td>
+                  <td><p>{{t.priority}}</p></td>
+                  <td><p>{{t.status}}</p></td>   
+              </tr>  
+               
+              {% endfor %}
+            {% else %}
+               <p class="norecord"> No Record</p>
+               
+            {% endif %}  
+            </table>     
+        </div> 
+        <div class="employee-card">      
+          <h2>Other Employees</h2>
+          <table>
+          {%for all in others%}
+            <td><p>{{all.full_name}}</P></td>
+            <td><p>{{all.department_name}}</P></td>
+            <td><p>{{all.designation}}</P></td>
+            <td><form method= "get" action="{% url 'OtherProfile' all.pk %}">
+                    <button type="submit"> View </button>
+                </form></td>
+          {% endfor %}
+        </table>
+        </div>  
+        
+    </div>
 </body>
 </html>

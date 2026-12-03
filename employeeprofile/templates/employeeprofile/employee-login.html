@@ -4,21 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+     {% load static%}
+    <link rel="stylesheet" href="{% static "profile/style.css" %}">
 </head>
 <body>
-     <h1>Employee Login</h1>
-    <form method="POST" >
-        {% csrf_token %}
-        <label for="username">Username</label>
-        <input type="text" placeholder="Enter Employee Username" name="username"><br>
-        <label for="password">Password</label>
-        <input type="password" placeholder="Enter Password" name="password"><br>
-        <button type="submit">Login</button>
-    </form>  
-    {% if warning %}
-    <p>{{warning}}</p>
-    {% endif %}
-  
+     <div class="top">
+       <div >
+           <h1>Employee </h1>
+           <h3>Login :</h3>
+        </div>
+        <div class="box2">
+             <form method="POST" >
+             {% csrf_token %}
+             <div id="form2">
+             <label for="username">Username :</label>
+             <input type="text" placeholder="Enter Employee Username" name="username" id="shift3"><br>
+             <label for="password">Password :</label>
+             <input type="password" placeholder="Enter Password" name="password" id="shift2"><br>
+             </div>
+             <button type="submit" id="login">Login</button>
+             </form>  
+             {% if warning %}
+             <p>{{warning}}</p>
+             {% endif %}
+        </div>
+    </div>
         
 </body>
 </html>

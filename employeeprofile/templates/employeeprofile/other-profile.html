@@ -4,18 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    {% load static%}
+    <link rel="stylesheet" href="{% static "profile/style.css" %}">
 </head>
 <body>
-    <p>Name of Employee: {{employee.full_name}} </p>
-    <p>Department Of the Employee: {{employee.department_name}}</P>
-    <p>Designation Of the Employee: {{employee.designation}}</P>
-
-        <h2> Approved Tasks: </h2>
-        {% for t in tasks %}
-        <p>{{t.tittle}}</p>
-        <p>{{t.discription}}</p>
-        <p>{{t.priority}}</p>
-        <p>{{t.status}}</p>
-        {% endfor %}
+    <div class="card">
+        <div class="employee-details">
+            <p>Name of Employee: {{employee.full_name}} </p>
+            <p>Department Of the Employee: {{employee.department_name}}</P>
+            <p>Designation Of the Employee: {{employee.designation}}</P>
+        </div>
+        <div class="employee-card">
+             <h2> Approved Tasks: </h2>
+             <table>
+             {%if tasks%}   
+                {% for t in tasks %}
+                   <td><p>{{t.tittle}}</p></td>
+                   <td><p>{{t.discription}}</p></td>
+                   <td><p>{{t.priority}}</p></td>
+                   <td><p>{{t.status}}</p></td>
+                {% endfor %}
+            {% else %}
+               <p class="norecord"> No Record</p>
+            {% endif %} 
+             </table>
+        </div>     
+    </div>    
 </body>
 </html>
