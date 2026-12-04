@@ -6,6 +6,7 @@ from django.views import View
 
 class CreateTaskView(View):
     def get(self,request):
+      
         form=TasksForm()
         return render(request,'task/home.html',{'form':form})
     def post(self,request):

@@ -1,31 +1,32 @@
 from django.shortcuts import render, redirect
 from task.models import Tasks
-from django.contrib.auth import logout
+from django.contrib.auth import logout, login, authenticate
 from employee.models import employee_details
 from django.views import View
 
 class EmployeeLoginView(View):
      def get(self,request):
+          
           return render(request,'employeeprofile/employee-login.html')
      def post(self,request):
-          username=request.POST.get('username')
+          email=request.POST.get('email')
           password=request.POST.get('password')
+          user= authenticate(request,username=email,password=password)
           
-          if employee_details.objects.filter(full_name=username):
-               if employee_details.objects.filter(password=password):
-                    info=employee_details.objects.get(full_name=username)
+          if user is not None:
+                   
+                    login(request,user)
+                    info=employee_details.objects.get(email=email)
                     task=Tasks.objects.filter(assigned_to=info.id)
                     other=employee_details.objects.filter(department_name=info.department_name)
-                    print(info.id)
                     context={
                              'infos':info , 
                              'tasks':task ,
                              'others':other
                     }
                     return render (request,'employeeprofile/department-data.html',context)
-               return render(request,'employeeprofile/employee-login.html',{'warning':"Incorrect password"})
-          return render (request,'employeeprofile/employee-login.html',{'warning':"Incorrect username"})
-
+          return render (request,'employeeprofile/employee-login.html',{'warning':"Incorrect username & Password"})
+  
 class LogoutView(View):
     def get(self,request):
         logout(request)

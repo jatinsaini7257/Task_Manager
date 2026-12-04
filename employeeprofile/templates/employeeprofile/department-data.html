@@ -9,6 +9,9 @@
 </head>
 <body>
     <div class="card">
+        <form method="get" action="{% url 'emp_logout' %}" id="logout">
+            <button type="submit">Logout</button>
+           </form>
         <div class="employee-details">
           <h1>Hi {{infos.full_name}}</h1>
           <p>Name: {{infos.full_name}} </p>
@@ -19,6 +22,7 @@
           <p>Salary : {{infos.salary}}</P>
           <p>Status Date : {{infos.status}}</P>
         </div>
+          
             
         <div class="employee-card">
           <h2> All Tasks: </h2>

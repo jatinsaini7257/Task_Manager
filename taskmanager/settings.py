@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'employee',
     'department',
     'task',
@@ -128,4 +129,15 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+LOGIN_REDIRECT_URL=""
+LOGIN_URL="employeelogin"
+
+REST_FRAMWORK={
+    'DEFAULT_AUTHENTICATION_CLASSES':{
+        'rest_framwork.authentication.BasicAuthentication',
+    },
+    'DEFAULT_PERMISSION_CLASSES':{
+        'rest-framwork.permission.IsAuthenticated'
+    }
 }

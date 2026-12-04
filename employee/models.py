@@ -1,5 +1,6 @@
 from django.db import models
 from department.models import department
+from django.contrib.auth.models import User
 
 class employee_details(models.Model):
    
@@ -12,6 +13,7 @@ class employee_details(models.Model):
     salary=models.IntegerField()
     status=models.CharField()
     password=models.CharField()
+    user=models.OneToOneField(User, on_delete=models.CASCADE, null=False)
     created_at=models.DateField(auto_now_add=True)
     updated_at=models.DateField(auto_now_add=True)
 

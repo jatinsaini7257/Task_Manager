@@ -111,3 +111,12 @@ td{
     margin-bottom: 0%;
     font-weight: 900;
 }
+#logout{
+    display: flex;
+    margin-left: 70%;
+    margin-top: 10px;
+}
+h1{
+    display: flex;
+    margin-right: 0%;
+}

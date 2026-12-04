@@ -5,11 +5,8 @@ from django.contrib.auth import authenticate, login,logout
 from django.contrib.auth.models import User
 from .models import department
 from employee.models import employee_details
-from django.contrib.auth.decorators import login_required
-from django.utils.decorators import method_decorator
 
 
-@method_decorator(login_required,name='dispatch')
 class FirstLoginView(View):
     def get(self,request):
         return render(request,"department/firstpage.html")
@@ -42,11 +39,16 @@ class LogoutView(View):
     def get(self,request):
         logout(request)
         return redirect('dep_login')
+    
 
 class IndexView(View):
+  
     def get(self,request):
-        departments=department.objects.all()
-        return render(request,'department/index.html',{'all_list':departments})
+        if request.user.is_authenticated and request.user.has_perm('department.view_department'):
+               print(request.user)
+               departments=department.objects.all()
+               return render(request,'department/index.html',{'all_list':departments})
+        return render(request,'department/login.html')
 
 # def department_create(request):
 #     #to create new department
@@ -67,7 +69,10 @@ class IndexView(View):
 
 class CreateDepartmentView(View):
     def get(self,request):
-        return render(request,'department/home.html')
+        if request.user.is_authenticated and request.user.has_perm('department.create_department'):
+           return render(request,'department/home.html')
+        departments=department.objects.all()
+        return render(request,'department/index.html',{'all_list':departments})
     def post(self,request):
         name=request.POST.get('name')
         discr=request.POST.get('disc')
@@ -105,22 +110,25 @@ class CreateDepartmentView(View):
 
 class DepartmentDetailView(View):
     def get(self,request,pk):
+
         print(pk)
         record=department.objects.get(id=pk)
         return render(request,'department/department_detail.html',{'records':record})
 
 class RecordDeleteView(View):
     def post(self,request,department_name):
-        delet=department.objects.filter(department_name=department_name)
-        if delet.exists():
-            delet.delete()
-            return redirect('department/index.html')
+         if request.user.is_authenticated and request.user.has_perm('department.delete_department'):
+           delet=department.objects.filter(department_name=department_name)
+           if delet.exists():
+               delet.delete()
+               return redirect('department/index.html')
         # return render(request,'department/index.html',{'msg':"Record Delete Successfully"})
 
 class DepartmentUpdateView(View):
     def get(self,request,pk):
-        index=department.objects.get(id=pk)
-        return render(request,'department/update.html',{'indexs':index})
+         if request.user.is_authenticated and request.user.has_perm('department.update_department'):
+              index=department.objects.get(id=pk)
+              return render(request,'department/update.html',{'indexs':index})
 
     def post(self,request,pk):
         name=request.POST.get('updatedname')
